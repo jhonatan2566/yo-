@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invitación Promoción Bienca Pillco</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+  /* Layout: tarjeta vertical tipo invitación impresa con doble marco dorado y esquinas ornamentadas,
+     sobre fondo guindo con destellos. Tema único. */
+  :root {
+    color-scheme: dark;
+    --guindo: #3d0e1e;
+    --guindo-hondo: #1f050d;
+    --tarjeta: #4d1527;
+    --oro: #e6c683;
+    --oro-suave: #b08f52;
+    --marfil: #f8eee1;
+    --rosa: #dcb9b5;
+    --foil: linear-gradient(100deg, #b08f52 0%, #f3dfa8 28%, #d2ac62 50%, #fbeec4 72%, #b08f52 100%);
+    --display: "Cormorant Garamond", "Palatino Linotype", Georgia, serif;
+    --firma: "Pinyon Script", "Snell Roundhand", "Segoe Script", cursive;
+    --body: "Jost", "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { min-height: 100%; }
+  body {
+    background: radial-gradient(ellipse at 50% 0%, #5a1a2f 0%, var(--guindo) 35%, var(--guindo-hondo) 80%) fixed var(--guindo-hondo);
+    color: var(--marfil);
+    font-family: var(--body);
+    font-weight: 300;
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    padding: 28px 16px 44px;
+    overflow-x: hidden;
+  }
+  canvas#brillo { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+
+  main {
+    position: relative; z-index: 1;
+    width: 100%; max-width: 540px;
+    background:
+      radial-gradient(ellipse at 50% 12%, rgba(230,198,131,.16), transparent 55%),
+      linear-gradient(180deg, var(--tarjeta), var(--guindo) 60%, #330b19);
+    border: 1px solid var(--oro-suave);
+    padding: 64px 34px 52px;
+    text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 26px;
+    box-shadow: 0 30px 90px rgba(0,0,0,.55);
+    overflow: hidden;
+  }
+  main::before {
+    content: ""; position: absolute; inset: 11px;
+    border: 1px solid rgba(230,198,131,.55); pointer-events: none;
+  }
+  .esquina { position: absolute; width: 74px; height: 74px; color: var(--oro); pointer-events: none; }
+  .esquina.a { top: 16px; left: 16px; }
+  .esquina.b { top: 16px; right: 16px; transform: scaleX(-1); }
+  .esquina.c { bottom: 16px; left: 16px; transform: scaleY(-1); }
+  .esquina.d { bottom: 16px; right: 16px; transform: scale(-1); }
+
+  .foil { background: var(--foil); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* Escena: retrato recortado saliendo de un aro dorado, con rayos y laurel */
+  .escena { --d: min(280px, 62vw); position: relative; width: var(--d); height: calc(var(--d) * 1.24); margin: 26px 0 30px; cursor: pointer; }
+  .rayos {
+    position: absolute; left: 50%; bottom: calc(var(--d) / 2); width: calc(var(--d) * 2.1); aspect-ratio: 1; translate: -50% 50%;
+    border-radius: 50%;
+    background: repeating-conic-gradient(from 0deg, rgba(243,223,168,.26) 0 4deg, transparent 4deg 15deg);
+    -webkit-mask-image: radial-gradient(circle, #000 0 30%, transparent 67%); mask-image: radial-gradient(circle, #000 0 30%, transparent 67%);
+  }
+  .aro {
+    position: absolute; left: 0; bottom: 0; width: var(--d); aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(circle at 50% 28%, #a23a5c 0%, #5c1930 45%, #2a0812 100%);
+    border: 2px solid var(--oro);
+    box-shadow: 0 0 0 6px rgba(230,198,131,.13), 0 0 60px rgba(243,223,168,.42), inset 0 0 34px rgba(0,0,0,.45);
+  }
+  .corona { position: absolute; left: 50%; bottom: calc(var(--d) / 2); width: calc(var(--d) * 1.36); aspect-ratio: 1; translate: -50% 50%; color: var(--oro); }
+  .recorte { position: absolute; inset: 0 2px 2px; overflow: hidden; border-radius: 0 0 999px 999px; }
+  .recorte img { position: absolute; top: 0; left: 50%; height: 100%; width: auto; max-width: none; translate: -52% 0; filter: drop-shadow(0 6px 14px rgba(0,0,0,.45)); }
+  .cinta {
+    position: absolute; left: 50%; bottom: -20px; translate: -50% 0; white-space: nowrap;
+    font-family: var(--display); font-weight: 600; font-size: 1.12rem; letter-spacing: .26em; text-transform: uppercase;
+    color: var(--guindo-hondo); background: var(--foil); background-size: 220% 100%;
+    padding: 7px 30px 7px calc(30px + .26em);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%, 12px 50%);
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,.5));
+  }
+  .chispa { position: absolute; width: 16px; height: 16px; color: #fbeec4; }
+  .chispa.x1 { top: 6%; left: -14%; } .chispa.x2 { top: 30%; right: -17%; width: 11px; height: 11px; } .chispa.x3 { top: -4%; right: 2%; width: 9px; height: 9px; }
+
+  /* Portada: sobre cerrado con sello */
+  .portada {
+    position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
+    padding: 24px; text-align: center;
+    background: radial-gradient(ellipse at 50% 30%, #6a2038 0%, var(--guindo) 45%, var(--guindo-hondo) 100%);
+    transition: opacity .9s ease, transform .9s cubic-bezier(.6,0,.3,1), visibility 0s .9s;
+  }
+  .portada::before { content: ""; position: absolute; inset: 14px; border: 1px solid rgba(230,198,131,.5); pointer-events: none; }
+  .portada[hidden] { display: none; }
+  .portada.fuera { opacity: 0; transform: translateY(-8%) scale(1.06); visibility: hidden; pointer-events: none; }
+  .portada .para { font-size: .76rem; letter-spacing: .36em; text-transform: uppercase; color: var(--oro); padding-left: .36em; }
+  .portada .quien { font-family: var(--firma); font-size: clamp(3.4rem, 16vw, 5rem); line-height: 1.05; padding: 0 .1em .12em; }
+  .portada .pista { font-size: .74rem; letter-spacing: .26em; text-transform: uppercase; color: var(--rosa); padding-left: .26em; }
+  .sello {
+    width: 118px; height: 118px; border-radius: 50%; border: 0; cursor: pointer; margin: 10px 0;
+    font-family: var(--display); font-weight: 600; font-size: 1.05rem; letter-spacing: .2em; text-transform: uppercase; padding-left: .2em;
+    color: var(--guindo-hondo);
+    background: radial-gradient(circle at 35% 30%, #fbeec4, #d2ac62 55%, #9a7a3e);
+    box-shadow: 0 0 0 5px rgba(230,198,131,.25), 0 0 0 11px rgba(230,198,131,.1), 0 14px 34px rgba(0,0,0,.55), inset 0 -6px 12px rgba(120,84,30,.45);
+  }
+  .sello:focus-visible, a:focus-visible { outline: 2px solid var(--marfil); outline-offset: 5px; }
+
+  .sobre { font-size: .76rem; letter-spacing: .36em; text-transform: uppercase; color: var(--oro); font-weight: 400; padding-left: .36em; }
+  .colegio { font-family: var(--display); font-size: 1.22rem; letter-spacing: .08em; color: var(--marfil); margin-top: -18px; }
+
+  h1 {
+    font-family: var(--firma); font-weight: 400;
+    font-size: clamp(3.3rem, 15vw, 4.9rem);
+    line-height: 1.02; padding: .08em .1em .16em;
+    text-wrap: balance;
+    margin-block: -6px -14px;
+    filter: drop-shadow(0 0 18px rgba(243,223,168,.28));
+  }
+  .retrato {
+    width: min(74%, 290px); aspect-ratio: 4 / 5; padding: 7px;
+    border: 1px solid var(--oro); border-radius: 999px 999px 4px 4px;
+    box-shadow: 0 0 0 5px rgba(230,198,131,.14), 0 18px 44px rgba(0,0,0,.45);
+  }
+  .retrato img {
+    width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 0;
+    border-radius: 999px 999px 2px 2px; background: #fff;
+  }
+  .titulo { font-size: .8rem; letter-spacing: .34em; text-transform: uppercase; color: var(--rosa); padding-left: .34em; }
+
+  .mensaje { max-width: 34ch; font-family: var(--display); font-size: 1.24rem; line-height: 1.5; color: var(--marfil); text-wrap: balance; }
+  .mensaje em { color: var(--oro); }
+
+  .regla { display: flex; align-items: center; gap: 12px; width: 72%; color: var(--oro-suave); }
+  .regla::before, .regla::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, currentColor); }
+  .regla::after { transform: scaleX(-1); }
+  .regla i { width: 7px; height: 7px; background: var(--oro); transform: rotate(45deg); box-shadow: 14px -14px 0 -2px var(--oro-suave), -14px 14px 0 -2px var(--oro-suave); }
+
+  .fecha { display: flex; align-items: center; gap: 18px; }
+  .fecha .lado {
+    font-size: .8rem; letter-spacing: .28em; text-transform: uppercase; padding: 8px 4px 8px calc(4px + .28em);
+    color: var(--marfil); border-block: 1px solid var(--oro-suave); min-width: 104px;
+  }
+  .fecha .dia { font-family: var(--display); font-size: 5.2rem; line-height: .9; font-weight: 600; font-variant-numeric: lining-nums; }
+  .anio { font-size: .82rem; letter-spacing: .5em; color: var(--rosa); margin-top: -14px; padding-left: .5em; }
+
+  .cuenta-titulo { font-size: .76rem; letter-spacing: .28em; text-transform: uppercase; color: var(--rosa); margin-bottom: -12px; padding-left: .28em; }
+  .cuenta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: 100%; max-width: 390px; }
+  .cuenta div { border: 1px solid rgba(230,198,131,.38); padding: 13px 4px 10px; background: rgba(0,0,0,.2); border-radius: 2px; }
+  .cuenta b { display: block; font-family: var(--display); font-weight: 600; font-size: 2.1rem; line-height: 1; color: var(--marfil); font-variant-numeric: tabular-nums lining-nums; }
+  .cuenta small { font-size: .64rem; letter-spacing: .2em; text-transform: uppercase; color: var(--oro); }
+
+  dl { display: grid; gap: 20px; width: 100%; }
+  dt { font-size: .7rem; letter-spacing: .32em; text-transform: uppercase; color: var(--oro); padding-left: .32em; margin-bottom: 2px; }
+  dd { font-family: var(--display); font-size: 1.5rem; line-height: 1.25; color: var(--marfil); text-wrap: balance; }
+  dd small { display: block; font-family: var(--body); font-size: .9rem; color: var(--rosa); margin-top: 4px; }
+  dd.pendiente { font-style: italic; color: var(--rosa); }
+
+  .mapa {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: .76rem; letter-spacing: .22em; text-transform: uppercase; font-weight: 400;
+    color: var(--guindo-hondo); background: var(--foil); background-size: 220% 100%;
+    padding: 12px 22px; text-decoration: none; border-radius: 2px;
+  }
+  .mapa svg { width: 14px; height: 14px; }
+
+  .frase { max-width: 32ch; font-family: var(--display); font-style: italic; font-size: 1.1rem; color: var(--rosa); text-wrap: balance; }
+  .cierre { font-family: var(--firma); font-size: 2.6rem; line-height: 1.1; padding: 0 .1em .1em; }
+
+  @media (max-width: 400px) {
+    main { padding: 56px 22px 44px; }
+    .esquina { width: 56px; height: 56px; }
+    .fecha { gap: 10px; }
+    .fecha .lado { min-width: 82px; letter-spacing: .16em; font-size: .7rem; padding-left: calc(4px + .16em); }
+    .fecha .dia { font-size: 4.2rem; }
+    .cuenta b { font-size: 1.8rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes foil { from { background-position: 0% 0; } to { background-position: 100% 0; } }
+    .foil, .mapa, .cinta { animation: foil 7s linear infinite alternate; }
+    .rayos { animation: gira 70s linear infinite; }
+    @keyframes gira { to { rotate: 360deg; } }
+    .aro { animation: pulso 4.5s ease-in-out infinite; }
+    @keyframes pulso { 50% { box-shadow: 0 0 0 6px rgba(230,198,131,.2), 0 0 90px rgba(243,223,168,.62), inset 0 0 34px rgba(0,0,0,.45); } }
+    .chispa { animation: titila 2.6s ease-in-out infinite; } .chispa.x2 { animation-delay: .9s; } .chispa.x3 { animation-delay: 1.7s; }
+    @keyframes titila { 50% { opacity: .15; scale: .5; } }
+    .sello { animation: late 1.8s ease-in-out infinite; }
+    @keyframes late { 50% { transform: scale(1.07); } }
+    .anim main > * { opacity: 0; transform: translateY(26px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+    .anim main > .visto, .anim main > .esquina { opacity: 1; transform: none; }
+    .anim main > .esquina.b { transform: scaleX(-1); } .anim main > .esquina.c { transform: scaleY(-1); } .anim main > .esquina.d { transform: scale(-1); }
+    .mapa { transition: transform .2s; } .mapa:hover { transform: translateY(-2px); }
+  }
+</style>
+</head>
+<body>
+<canvas id="brillo" aria-hidden="true"></canvas>
+
+<div class="portada" id="portada" hidden>
+  <p class="para">Tienes una invitación de</p>
+  <p class="quien foil">Bienca</p>
+  <button class="sello" id="sello" type="button">Abrir</button>
+  <p class="pista">Toca el sello</p>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="esq" viewBox="0 0 74 74" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+    <path d="M2 72V16C2 8 8 2 16 2h56"/>
+    <path d="M9 58V22c0-7 6-13 13-13h36"/>
+    <path d="M9 22c10 2 14 8 13 17M22 9c2 10 8 14 17 13"/>
+    <path d="M22 39c-4-6 2-12 7-8M39 22c-6-4-12 2-8 7"/>
+    <circle cx="26" cy="26" r="2.4" fill="currentColor" stroke="none"/>
+    <circle cx="9" cy="64" r="1.6" fill="currentColor" stroke="none"/>
+    <circle cx="64" cy="9" r="1.6" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="chispa" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0c.6 4.600 2.400 6.400 8 8-5.600 1.600-7.400 3.400-8 8-.6-4.600-2.400-6.400-8-8 5.600-1.600 7.400-3.400 8-8Z"/></symbol>
+</svg>
+
+<main>
+  <svg class="esquina a" aria-hidden="true"><use href="#esq"/></svg>
+  <svg class="esquina b" aria-hidden="true"><use href="#esq"/></svg>
+  <svg class="esquina c" aria-hidden="true"><use href="#esq"/></svg>
+  <svg class="esquina d" aria-hidden="true"><use href="#esq"/></svg>
+
+  <p class="sobre">Unidad Educativa</p>
+  <p class="colegio">Luis Melgar I</p>
+
+  <div class="escena" id="escena">
+    <div class="rayos" aria-hidden="true"></div>
+    <div class="aro" aria-hidden="true"></div>
+    <svg class="corona" viewBox="0 0 150 150" aria-hidden="true"><g id="laurel" fill="currentColor"></g></svg>
+    <div class="recorte"><img src="foto.png" width="1000" height="750" alt="Bienca con toga y birrete de promoción"></div>
+    <svg class="chispa x1" aria-hidden="true"><use href="#chispa"/></svg>
+    <svg class="chispa x2" aria-hidden="true"><use href="#chispa"/></svg>
+    <svg class="chispa x3" aria-hidden="true"><use href="#chispa"/></svg>
+    <p class="cinta">Promoción 2026</p>
+  </div>
+
+  <h1 class="foil">Bienca Pillco Ramírez</h1>
+  <p class="titulo">Bachiller</p>
+
+  <p class="mensaje">Después de años de esfuerzo, risas y aprendizajes, llegó el día que tanto soñé. Con el corazón lleno de gratitud, te invito a acompañarme en mi <em>acto de promoción</em>.</p>
+
+  <div class="regla" aria-hidden="true"><i></i></div>
+
+  <div class="fecha" aria-label="Sábado 12 de diciembre de 2026">
+    <span class="lado">Sábado</span>
+    <span class="dia foil">12</span>
+    <span class="lado">Diciembre</span>
+  </div>
+  <p class="anio">2026</p>
+
+  <p class="cuenta-titulo" id="cuenta-titulo">Faltan</p>
+  <div class="cuenta" role="timer" aria-labelledby="cuenta-titulo">
+    <div><b id="d">9</b><small>Días</small></div>
+    <div><b id="h">00</b><small>Horas</small></div>
+    <div><b id="m">00</b><small>Min</small></div>
+    <div><b id="s">00</b><small>Seg</small></div>
+  </div>
+
+  <div class="regla" aria-hidden="true"><i></i></div>
+
+  <dl>
+    <div><dt>Lugar</dt><dd>Unidad Educativa Luis Melgar I<small>Barrio Melgar, Plan 3000<br>Santa Cruz de la Sierra</small></dd></div>
+    <div><dt>Hora</dt><dd class="pendiente">Por confirmar</dd></div>
+  </dl>
+
+  <a class="mapa" href="https://www.google.com/maps/search/?api=1&query=Unidad+Educativa+Luis+Melgar+I+Plan+3000+Santa+Cruz+de+la+Sierra" target="_blank" rel="noopener">
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a5.5 5.500 0 0 0-5.5 5.5C2.5 9.600 8 16 8 16s5.5-6.400 5.5-10.500A5.500 5.500 0 0 0 8 0Zm0 7.600a2.100 2.100 0 1 1 0-4.200 2.100 2.100 0 0 1 0 4.200Z"/></svg>
+    Ver en el mapa
+  </a>
+
+  <p class="frase">«Este logro no es solo mío: es de mi familia, que caminó conmigo cada paso.»</p>
+
+  <p class="cierre foil">¡Te espero!</p>
+</main>
+
+<script>
+  // Corona de laurel alrededor del birrete
+  (function () {
+    var g = document.getElementById('laurel'), ns = 'http://www.w3.org/2000/svg';
+    for (var lado = -1; lado <= 1; lado += 2) {
+      for (var i = 0; i < 11; i++) {
+        var ang = (18 + i * 14.5) * Math.PI / 180;            // 0 = abajo, sube por el costado
+        var cx = 75 + lado * 62 * Math.sin(ang), cy = 75 + 62 * Math.cos(ang);
+        var giro = Math.atan2(-Math.sin(ang), lado * Math.cos(ang)) * 180 / Math.PI + lado * 28;
+        var e = document.createElementNS(ns, 'ellipse');
+        e.setAttribute('cx', cx.toFixed(1)); e.setAttribute('cy', cy.toFixed(1));
+        e.setAttribute('rx', 8.5 - i * .25); e.setAttribute('ry', 3.2);
+        e.setAttribute('transform', 'rotate(' + giro.toFixed(1) + ' ' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ')');
+        e.setAttribute('opacity', (.95 - i * .03).toFixed(2));
+        g.appendChild(e);
+      }
+    }
+  })();
+
+  // Cuenta regresiva al 12 de diciembre de 2026
+  (function () {
+    var meta = new Date(2026, 11, 12, 0, 0, 0).getTime();
+    var el = { d: document.getElementById('d'), h: document.getElementById('h'), m: document.getElementById('m'), s: document.getElementById('s') };
+    var titulo = document.getElementById('cuenta-titulo');
+    function dos(n) { return n < 10 ? '0' + n : '' + n; }
+    function tic() {
+      var falta = meta - Date.now();
+      if (falta <= 0) {
+        titulo.textContent = falta > -864e5 ? '¡Hoy es el gran día!' : '¡Gracias por acompañarme!';
+        el.d.textContent = '0'; el.h.textContent = el.m.textContent = el.s.textContent = '00';
+        return;
+      }
+      var seg = Math.floor(falta / 1000);
+      el.d.textContent = Math.floor(seg / 86400);
+      el.h.textContent = dos(Math.floor(seg % 86400 / 3600));
+      el.m.textContent = dos(Math.floor(seg % 3600 / 60));
+      el.s.textContent = dos(seg % 60);
+    }
+    tic(); setInterval(tic, 1000);
+  })();
+
+  // Destellos dorados y confeti
+  (function () {
+    var c = document.getElementById('brillo'), x = c.getContext('2d');
+    var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var W, H, p = [], conf = [], colores = ['#e6c683', '#fbeec4', '#dcb9b5', '#f8eee1', '#b08f52'];
+    function medir() {
+      var r = window.devicePixelRatio || 1;
+      W = window.innerWidth; H = window.innerHeight;
+      c.width = W * r; c.height = H * r; x.setTransform(r, 0, 0, r, 0, 0);
+    }
+    function nuevo(arriba) {
+      return { x: Math.random() * W, y: arriba ? -10 : Math.random() * H, r: Math.random() * 1.8 + .5,
+               v: Math.random() * .35 + .12, f: Math.random() * 6.2832, o: Math.random() * .5 + .2 };
+    }
+    function lanzar(ox, oy, n) {
+      if (quieto) return;
+      for (var i = 0; i < n; i++) {
+        var a = -Math.PI / 2 + (Math.random() - .5) * 2.6, v = Math.random() * 9 + 4;
+        conf.push({ x: ox, y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, w: Math.random() * 7 + 4, h: Math.random() * 4 + 3,
+                    g: Math.random() * 6.2832, vg: (Math.random() - .5) * .4, c: colores[i % colores.length], vida: 1 });
+      }
+    }
+    function pintar(t) {
+      x.clearRect(0, 0, W, H);
+      for (var i = 0; i < p.length; i++) {
+        var q = p[i];
+        if (!quieto) { q.y += q.v; q.x += Math.sin(t / 1400 + q.f) * .25; if (q.y > H + 10) p[i] = q = nuevo(true); }
+        x.globalAlpha = q.o * (quieto ? 1 : .6 + .4 * Math.sin(t / 600 + q.f));
+        x.fillStyle = '#e6c683';
+        x.beginPath(); x.arc(q.x, q.y, q.r, 0, 6.2832); x.fill();
+      }
+      for (var j = conf.length - 1; j >= 0; j--) {
+        var k = conf[j];
+        k.vy += .22; k.vx *= .99; k.x += k.vx; k.y += k.vy; k.g += k.vg; k.vida -= .006;
+        if (k.vida <= 0 || k.y > H + 20) { conf.splice(j, 1); continue; }
+        x.save(); x.globalAlpha = Math.min(1, k.vida * 2); x.translate(k.x, k.y); x.rotate(k.g);
+        x.fillStyle = k.c; x.fillRect(-k.w / 2, -k.h / 2, k.w, k.h * Math.abs(Math.cos(k.g * 1.3))); x.restore();
+      }
+      x.globalAlpha = 1;
+      if (!quieto) requestAnimationFrame(pintar);
+    }
+    medir();
+    for (var i = 0; i < 80; i++) p.push(nuevo(false));
+    window.addEventListener('resize', function () { medir(); if (quieto) pintar(0); });
+    var escena = document.getElementById('escena');
+    escena.addEventListener('click', function () {
+      var r = escena.getBoundingClientRect();
+      lanzar(r.left + r.width / 2, r.top + r.height / 2, 110);
+    });
+    pintar(0);
+
+    // Portada: se abre al tocar el sello
+    var portada = document.getElementById('portada'), sello = document.getElementById('sello');
+    function revelar() {
+      if (quieto || !('IntersectionObserver' in window)) return;
+      document.documentElement.classList.add('anim');
+      var ojo = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visto'); ojo.unobserve(e.target); } });
+      }, { threshold: .15 });
+      [].forEach.call(document.querySelectorAll('main > *:not(.esquina)'), function (n) { ojo.observe(n); });
+    }
+    portada.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    sello.addEventListener('click', function () {
+      portada.classList.add('fuera');
+      document.documentElement.style.overflow = '';
+      revelar();
+      lanzar(W / 2, H * .45, 170);
+      setTimeout(function () { lanzar(W * .2, H * .5, 70); lanzar(W * .8, H * .5, 70); }, 350);
+      setTimeout(function () { portada.hidden = true; }, 1000);
+    });
+  })();
+</script>
+</body>
+</html>
